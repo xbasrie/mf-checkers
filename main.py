@@ -1,5 +1,5 @@
-import json as J,os,random,sys,urllib.request as R
-U=os.environ.get("MAKEFUN_ENV_URL") or sys.exit("no env")
+import json as j,os,random,sys,urllib.request as R
+u=os.environ.get("MAKEFUN_ENV_URL") or sys.exit("no env")
 F="abcdefgh"
 K=random.Random(7)
 Z=[[K.getrandbits(64) for _ in range(5)] for _ in range(32)]
@@ -18,8 +18,8 @@ MP={"b":1,"B":2,"w":-1,"W":-2,".":0}
 W=[0,0,24];N=0;L=25000;T={};Y=[[0,0] for _ in range(13)];H=[[0]*32 for _ in range(32)]
 class X(Exception):pass
 def P(p,y):
- q=R.Request(U+p,data=J.dumps(y).encode(),headers={"content-type":"application/json"})
- with R.urlopen(q) as r:return J.load(r)
+ q=R.Request(u+p,data=j.dumps(y).encode(),headers={"content-type":"application/json"})
+ with R.urlopen(q) as r:return j.load(r)
 def J(b,s,i,v,q,t,k,o):
  f=0
  for a,l,d in B[i]:
